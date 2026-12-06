@@ -5,6 +5,60 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.9.13-62](https://github.com/ImageMagick/ImageMagick6/compare/6.9.13-61...6.9.13-62) - 2026-12-06
+
+### Merged
+
+- build(deps): bump the codeql-action group across 1 directory with 2 updates [`#500`](https://github.com/ImageMagick/ImageMagick6/pull/500)
+- build(deps): bump the codeql-action group across 1 directory with 2 updates [`#498`](https://github.com/ImageMagick/ImageMagick6/pull/498)
+- build(deps): bump msys2/setup-msys2 from 2.33.0 to 2.34.0 [`#499`](https://github.com/ImageMagick/ImageMagick6/pull/499)
+- build(deps): bump actions/create-github-app-token from 3.3.0 to 3.4.0 [`#493`](https://github.com/ImageMagick/ImageMagick6/pull/493)
+
+### Commits
+
+- beta release [`f6dee43`](https://github.com/ImageMagick/ImageMagick6/commit/f6dee43b7fbdb4aa2640312f1b76de0473470679)
+- Cosmetic. [`2a5b44e`](https://github.com/ImageMagick/ImageMagick6/commit/2a5b44e401206ca11010f54e3fc539a4dce0b9eb)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-vv46-hfqg-834x [`fc420d2`](https://github.com/ImageMagick/ImageMagick6/commit/fc420d2c38f7aac68199c198d28cf1dfe9b442cf)
+- always acquire mutex before reading or initializing the semaphore pointer [`cd3cb49`](https://github.com/ImageMagick/ImageMagick6/commit/cd3cb49a7b10ee129a81edc110d4759a1d3cc234)
+- add TEXT to the code policy [`3ffabc9`](https://github.com/ImageMagick/ImageMagick6/commit/3ffabc9c52bea50f2734f58e2ef798ce9abfc2c1)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-4245-c586-mpqr [`5f37bef`](https://github.com/ImageMagick/ImageMagick6/commit/5f37bef65d0477681200ee09aafe5a358d551dc4)
+- cosmetic [`e3182b5`](https://github.com/ImageMagick/ImageMagick6/commit/e3182b567151b7f931f9435345a2e54006d3999d)
+- https://github.com/ImageMagick/ImageMagick/issues/9124 [`904f9c0`](https://github.com/ImageMagick/ImageMagick6/commit/904f9c05f520dbc9d1bc8f0ffc2f48377b96715b)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-8gq7-vwh9-5pj8 & https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-8xj8-jg2m-c6p7 [`bb80d98`](https://github.com/ImageMagick/ImageMagick6/commit/bb80d986d8deffa44f39c082a5c9f15f4dc9f371)
+- https://github.com/ImageMagick/ImageMagick/pull/9129 [`37961aa`](https://github.com/ImageMagick/ImageMagick6/commit/37961aa8e04593e2a17469b7b28d51e64812fc55)
+- No longer sign our Windows binaries. [`86b41f3`](https://github.com/ImageMagick/ImageMagick6/commit/86b41f3922e2a9ae50f6749eabd742bac0ae3cf7)
+- https://github.com/ImageMagick/ImageMagick/issues/9133 [`ebe626b`](https://github.com/ImageMagick/ImageMagick6/commit/ebe626b0a8c80fcdd0fa388a595579a92666261a)
+- https://github.com/ImageMagick/ImageMagick/issues/9132 [`0b75c61`](https://github.com/ImageMagick/ImageMagick6/commit/0b75c616bc5a4695946cd0085c22ac34c3942db1)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-mgx5-6pwr-j4wc [`29501bb`](https://github.com/ImageMagick/ImageMagick6/commit/29501bbe8b146cd14eece27523509940d993bf85)
+- Backport patch for https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-c764-55gw-gj6c [`4204f71`](https://github.com/ImageMagick/ImageMagick6/commit/4204f719015ce6f7e9ddf03b1c23d5445706a83c)
+- https://github.com/ImageMagick/ImageMagick/issues/9145 [`1715b3a`](https://github.com/ImageMagick/ImageMagick6/commit/1715b3a118ecc45b4efe0685d05e153f41aa5bb2)
+- https://github.com/ImageMagick/ImageMagick/issues/9146 [`99f5448`](https://github.com/ImageMagick/ImageMagick6/commit/99f5448522c86493a3191c908c6aac399b4eecc2)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-qwpw-qfw4-242f [`f2eb164`](https://github.com/ImageMagick/ImageMagick6/commit/f2eb164d6c8269b35abf0d97d51454ec898e867e)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-qwpw-qfw4-242 [`d14a085`](https://github.com/ImageMagick/ImageMagick6/commit/d14a085c8b409b7c6aac504dfe3e7c754244cdc3)
+- take ImageMagick offline temporarly for maintenance [`fac1b2e`](https://github.com/ImageMagick/ImageMagick6/commit/fac1b2e9028c044008b5ca9d3bd6b26ddb2a3cd7)
+- Corrected return value and fixed memory leak. [`0cc452a`](https://github.com/ImageMagick/ImageMagick6/commit/0cc452af1c1c2cd45259da9ba56ae2a8654b74e3)
+- Corrected patch for: https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-gr4q-6v79-qj3g [`e830dbd`](https://github.com/ImageMagick/ImageMagick6/commit/e830dbd2b451198aeefdbae0a5e3afbd1f12705a)
+- Updated the windows dependencies. [`f70a3e8`](https://github.com/ImageMagick/ImageMagick6/commit/f70a3e8152b31a07b72ef8aa58aa126f92865b9c)
+- Make sure we set magick_module in the heic coder (#492). [`6b33852`](https://github.com/ImageMagick/ImageMagick6/commit/6b338529be2cc57ef57b809b348c92d65573322b)
+- Updated unit tests. [`6d18cd0`](https://github.com/ImageMagick/ImageMagick6/commit/6d18cd01b4c613dfd42d27d66580a8e1b8475282)
+- add AI & EPS to coder policy [`6f9f310`](https://github.com/ImageMagick/ImageMagick6/commit/6f9f310c5577530a6d326b28ca06ee50540da288)
+- Fix race condition when an environment value changes on Windows between calls. [`1b9ae4a`](https://github.com/ImageMagick/ImageMagick6/commit/1b9ae4a41b598e554b1e25eee7258973b10b469f)
+- Fixes for https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-mf84-8w53-2f2c. [`73e255a`](https://github.com/ImageMagick/ImageMagick6/commit/73e255a54760ffcdf5984e93801d7feba0ba7a0e)
+- ClipPixelCacheNexus() and MaskPixelCacheNexus() no longer leak memory [`4e34633`](https://github.com/ImageMagick/ImageMagick6/commit/4e346336b6077e81427667c995b072ec63ce9ec9)
+- mention unix sockets [`2be0b90`](https://github.com/ImageMagick/ImageMagick6/commit/2be0b90e2337c4c870f9b922f4f8bdf8bc157b87)
+- https://github.com/ImageMagick/ImageMagick/issues/9143 [`f1f27df`](https://github.com/ImageMagick/ImageMagick6/commit/f1f27dfd9b23329f986c18c5ca4f0512da31c881)
+- every failure path sets errno ENOMEM instead of returning silently [`c76b189`](https://github.com/ImageMagick/ImageMagick6/commit/c76b189aba3f037f2eef3d6a16136208f094512e)
+- cap read & write to 4GB [`81534bc`](https://github.com/ImageMagick/ImageMagick6/commit/81534bcd14eb909a2d3a15c1b33f287b2a7027c4)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-4952-2pjg-h8h8 [`444a360`](https://github.com/ImageMagick/ImageMagick6/commit/444a360366090b0c11dfc01ed9ce277480f4c702)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-2f4j-mw5x-pwj5 [`9761554`](https://github.com/ImageMagick/ImageMagick6/commit/976155471c9855e40b3e103086e686e9a5275335)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-xvrf-w5wx-j4q8 [`b54008a`](https://github.com/ImageMagick/ImageMagick6/commit/b54008ac011d631625d4f7ed97ac78c824ae86ac)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-fhgm-cvxq-2mrx [`2e4e395`](https://github.com/ImageMagick/ImageMagick6/commit/2e4e3957854bf759ffabfb264438e6773a765d31)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-qcxq-qcc7-c3v2 [`69ff4ae`](https://github.com/ImageMagick/ImageMagick6/commit/69ff4ae90f4038651e6c0def2734ba31c5a3f3f0)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-5gg9-p566-q4cg [`5847253`](https://github.com/ImageMagick/ImageMagick6/commit/584725361f7a5fbc3e60c1c158848a00bf0da967)
+- Updated the Windows dependencies. [`c9309cd`](https://github.com/ImageMagick/ImageMagick6/commit/c9309cdbac0db02e46a3c9aa856994f7480038b0)
+- Updated configure. [`7dba8ac`](https://github.com/ImageMagick/ImageMagick6/commit/7dba8ac393d5026f07f2b46e2dd0091aa43f3af6)
+- release [`8e3124d`](https://github.com/ImageMagick/ImageMagick6/commit/8e3124d99dc35e4912c22c571f1b9807d3b3324d)
+
 ## [6.9.13-61](https://github.com/ImageMagick/ImageMagick6/compare/6.9.13-60...6.9.13-61) - 2026-11-16
 
 ### Merged
