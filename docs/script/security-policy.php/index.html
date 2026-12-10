@@ -54,7 +54,8 @@ description: "Establish a security policy suitable for your local environment be
 
 <p>Here is an example security policy:</p>
 
-<pre class="overflow-auto p-3 mb-2 text-body-secondary bg-body-tertiary cli text-dark mx-4"><code>&lt;?xml version="1.0" encoding="UTF-8"?>
+    <div class="p-3 bg-body text-body font-mono small overflow-auto" style="max-height: 500px;">
+<pre class="mb-0"><code>&lt;?xml version="1.0" encoding="UTF-8"?>
 &lt;!DOCTYPE policymap [
   &lt;!ELEMENT policymap (policy)*>
   &lt;!ATTLIST policymap
@@ -74,35 +75,31 @@ description: "Establish a security policy suitable for your local environment be
 ]>
 
 &lt;!--
-  Hardened ImageMagick Security Policy
+  ImageMagick Web-Safe Security Policy
 
-  This policy is intended for processing untrusted images in publicly
-  accessible environments such as web applications and internet-facing
-  services.
+  This policy is intended for public-facing services that process untrusted
+  images. It reduces ImageMagick's attack surface while preserving support
+  for common raster image operations.
 
-  Key protections include:
+  Security objectives:
 
-    * Restrictive resource limits to mitigate denial-of-service attacks.
-    * Delegates and image filters disabled to prevent external code execution.
-    * Path restrictions to block indirect reads, pipes, file descriptors,
-      relative path traversal, and access to sensitive system files.
-    * Only a limited set of web-safe image formats are permitted.
-    * SVG entity substitution is explicitly disabled.
-    * Symlink following is disabled.
-    * Memory initialization and cache synchronization are enabled to improve
-      security and data integrity.
+    * Limit CPU, memory, disk, and file resource consumption.
+    * Mitigate denial-of-service attacks through resource and runtime limits.
+    * Prevent access to sensitive local files and Linux virtual filesystems.
+    * Prevent indirect file reads via @filename expansion.
+    * Prevent use of stdin/stdout and file descriptor paths.
+    * Disable all delegates and loadable filters.
+    * Disable selected embedded scripting modules that provide scripting, vector
+      graphics processing, or URL access.
 
-  Before deploying ImageMagick, customize this policy to suit your environment.
-  Review the ImageMagick security policy documentation:
+  This policy does not restrict ImageMagick to a specific image format
+  allowlist. Additional coder or module restrictions may be added for
+  deployments requiring a stricter security posture.
 
-      https://imagemagick.org/security-policy/
+  References:
 
-  Validate any policy changes with:
-
-      https://imagemagick-secevaluator.doyensec.com/
-
-  After modifying policy.xml, test all restrictions to verify that the
-  intended protections are enforced in your deployment environment.
+    https://imagemagick.org/security-policy/
+    https://imagemagick-secevaluator.doyensec.com/
 -->
 
 &lt;policymap>
@@ -111,124 +108,102 @@ description: "Establish a security policy suitable for your local environment be
   &lt;!-- Resource Limits                                                -->
   &lt;!-- ============================================================= -->
 
-  &lt;!-- Maximum number of worker threads. -->
+  &lt;!-- Limit ImageMagick to at most four worker threads. -->
   &lt;policy domain="resource" name="thread" value="4"/>
 
-  &lt;!-- Maximum processing time before an exception is thrown. -->
-  &lt;policy domain="resource" name="time" value="60"/>
+  &lt;!-- Abort operations that exceed 30 seconds of processing time. -->
+  &lt;policy domain="resource" name="time" value="30"/>
 
-  &lt;!-- Maximum number of open pixel cache files. -->
+  &lt;!-- Maximum number of simultaneously open pixel-cache files. -->
   &lt;policy domain="resource" name="file" value="768"/>
 
   &lt;!-- Maximum heap memory available to the pixel cache. -->
-  &lt;policy domain="resource" name="memory" value="256MiB"/>
+  &lt;policy domain="resource" name="memory" value="512MiB"/>
 
-  &lt;!-- Maximum memory-mapped cache size before spilling to disk. -->
-  &lt;policy domain="resource" name="map" value="512MiB"/>
+  &lt;!-- Maximum amount of memory-mapped pixel cache storage. -->
+  &lt;policy domain="resource" name="map" value="1024MiB"/>
 
-  &lt;!-- Maximum image area cached in memory. Larger images use disk cache. -->
+  &lt;!-- Images larger than 32 megapixels spill to disk-backed cache. -->
   &lt;policy domain="resource" name="area" value="32MP"/>
 
-  &lt;!-- Maximum disk space available for the pixel cache. -->
-  &lt;policy domain="resource" name="disk" value="1GiB"/>
+  &lt;!-- Limit total disk usage for pixel cache and temporary files. -->
+  &lt;policy domain="resource" name="disk" value="2GiB"/>
 
-  &lt;!-- Maximum number of images allowed in an image sequence. -->
+  &lt;!-- Limit the number of images permitted in a sequence. -->
   &lt;policy domain="resource" name="list-length" value="16"/>
 
-  &lt;!-- Maximum permitted image width. -->
-  &lt;policy domain="resource" name="width" value="4KP"/>
+  &lt;!-- Reject images wider than approximately 8192 pixels. -->
+  &lt;policy domain="resource" name="width" value="8KP"/>
 
-  &lt;!-- Maximum permitted image height. -->
-  &lt;policy domain="resource" name="height" value="4KP"/>
+  &lt;!-- Reject images taller than approximately 8192 pixels. -->
+  &lt;policy domain="resource" name="height" value="8KP"/>
 
-  &lt;!-- Periodically yield the CPU (milliseconds). -->
-  &lt;policy domain="resource" name="throttle" value="2"/>
+  &lt;!-- Prevent excessively large single memory allocation requests. -->
+  &lt;policy domain="system" name="max-memory-request" value="512MiB"/>
 
-  &lt;!-- Disable load-based dynamic throttling. -->
-  &lt;policy domain="resource" name="dynamic-throttle" value="false"/>
-
-  &lt;!-- ============================================================= -->
-  &lt;!-- Pixel Cache Security                                           -->
-  &lt;!-- ============================================================= -->
-
-  &lt;!-- Initialize selected allocations with anonymous memory mapping. -->
-  &lt;policy domain="cache" name="memory-map" value="anonymous"/>
-
-  &lt;!-- Force cache data to be flushed and synchronized to disk. -->
-  &lt;policy domain="cache" name="synchronize" value="true"/>
-
-  &lt;!-- ============================================================= -->
-  &lt;!-- Delegate and Filter Restrictions                               -->
-  &lt;!-- ============================================================= -->
-
-  &lt;!-- Disable all external delegates. -->
-  &lt;policy domain="delegate" rights="none" pattern="*"/>
-
-  &lt;!-- Disable all image filters. -->
-  &lt;policy domain="filter" rights="none" pattern="*"/>
+  &lt;!-- Maximum size of a single image profile. -->
+  &lt;policy domain="system" name="max-profile-size" value="16MiB"/>
+  &lt;policy domain="system" name="max-profile-count" value="16"/>
 
   &lt;!-- ============================================================= -->
   &lt;!-- Path Restrictions                                              -->
   &lt;!-- ============================================================= -->
 
-  &lt;!-- Disallow stdin and stdout access. -->
+  &lt;!-- Disallow reading from or writing to stdin/stdout via "-". -->
   &lt;policy domain="path" rights="none" pattern="-"/>
 
-  &lt;!-- Disallow file descriptor access such as fd:3. -->
-  &lt;policy domain="path" rights="none" pattern="[Ff][Dd\]:*"/>
-
-  &lt;!-- Protect sensitive system files. -->
-  &lt;policy domain="path" rights="none" pattern="/etc/*"/>
-
-  &lt;!-- Prevent relative path traversal. -->
-  &lt;policy domain="path" rights="none" pattern="*../*"/>
-
-  &lt;!-- Prevent indirect file reads using @filename syntax. -->
+  &lt;!-- Disable indirect file reads such as @filename. -->
   &lt;policy domain="path" rights="none" pattern="@*"/>
 
-  &lt;!-- Prevent pipe-based input. -->
+  &lt;!-- Prevent access to file descriptors (fd:). -->
+  &lt;policy domain="path" rights="none" pattern="[Ff][Dd\\]:*"/>
+
+  &lt;!-- Prevent access to operating system configuration files. -->
+  &lt;policy domain="path" rights="none" pattern="/etc/*"/>
+
+  &lt;!-- Prevent access to Linux process and runtime information. -->
+  &lt;policy domain="path" rights="none" pattern="/proc/*"/>
+
+  &lt;!-- Prevent access to Linux kernel and device information. -->
+  &lt;policy domain="path" rights="none" pattern="/sys/*"/>
+
+  &lt;!-- Disable pipe-based I/O. -->
   &lt;policy domain="path" rights="none" pattern="|*"/>
 
   &lt;!-- ============================================================= -->
-  &lt;!-- Module Restrictions                                             -->
+  &lt;!-- Feature Restrictions                                           -->
   &lt;!-- ============================================================= -->
 
-  &lt;!-- Deny all image modules by default. -->
-  &lt;policy domain="module" rights="none" pattern="*"/>
+  &lt;!-- Disable all external delegates (Ghostscript, ffmpeg, etc.). -->
+  &lt;policy domain="delegate" rights="none" pattern="*"/>
 
-  &lt;!-- Permit only web-safe image formats. -->
-  &lt;policy domain="module" rights="read | write"
-          pattern="{GIF,JPEG,PNG,WEBP}"/>
+  &lt;!-- Disable all loadable image filters. -->
+  &lt;policy domain="filter" rights="none" pattern="*"/>
 
-  &lt;!-- ============================================================= -->
-  &lt;!-- System Security Options                                        -->
-  &lt;!-- ============================================================= -->
+  &lt;!--
+    Restrict embedded scripting coders.
 
-  &lt;!-- Overwrite sensitive temporary data before removal. -->
-  &lt;policy domain="system" name="shred" value="1"/>
-
-  &lt;!-- Initialize buffers using anonymous memory mapping. -->
-  &lt;policy domain="system" name="memory-map" value="anonymous"/>
-
-  &lt;!-- Maximum single allocation request. -->
-  &lt;policy domain="system" name="max-memory-request" value="256MiB"/>
-
-  &lt;!-- Maximum size and count of an image profile. -->
-  &lt;policy domain="system" name="max-profile-size" value="16MiB"/>
-  &lt;policy domain="system" name="max-profile-count" value="16"/>
-
-  &lt;!-- Prevent following symbolic links. -->
-  &lt;policy domain="system" name="symlink"
-          rights="none" pattern="follow"/>
-
-  &lt;!-- Disable SVG entity substitution. -->
-  &lt;policy domain="system" name="svg"
-          rights="none" pattern="substitute-entities"/>
+    Certain modules are denied, whereas, read access is denied while write access remains permitted
+    for others.  This allows ImageMagick to generate these formats without accepting potentially
+    untrusted input through them.
+  -->
+  &lt;policy domain="module" rights="none" pattern="{MSL,URL,VIDEO}"/>
+  &lt;!--
+    Coder rules match the registered coder name, so format aliases are listed
+    explicitly (e.g. EPSF/EPI/EPSI for PS, EPDF/PDFA/POCKETMOD for PDF) in
+    addition to the canonical names.  Current releases also evaluate coder
+    rules against the canonical module, but the explicit list keeps older
+    releases protected when this profile is deployed.
+  -->
+  &lt;policy domain="coder" rights="write" pattern="{AI,EPDF,EPI,EPS,EPSF,EPSI,MSVG,MVG,PDF,PDFA,POCKETMOD,PS,RSVG,SPARSE-COLOR,SVG,SVGZ,TEXT,TXT,XPS}"/>
 
   &lt;!-- Treat filenames with percent signs (%) as plain text rather than
        formatting placeholders. -->
-  &lt;policy domain="system" name="filename:literal" value="true"/>.
-&lt;/policymap></code></pre>
+  &lt;policy domain="system" name="filename:literal" value="true"/>
+&lt;/policymap>
+</code></pre>
+    </div>
+  </div>
 
 <p>To prevent one session from consuming all available memory when processing multiple sessions at the same time, large images are cached to disk with this policy. If an image exceeds the pixel cache disk limit, the program will exit. Additionally, a time limit has been set to prevent any processing tasks from running for too long. If an image has a width or height larger than 4096 pixels, or if an image sequence has more than 16 frames, processing will stop and an exception will be thrown.</p>
 
