@@ -5,6 +5,45 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [6.9.13-63](https://github.com/ImageMagick/ImageMagick6/compare/6.9.13-62...6.9.13-63) - 2026-12-13
+
+### Commits
+
+- beta release [`8d58e77`](https://github.com/ImageMagick/ImageMagick6/commit/8d58e77758ab7f0bb486e5ec5d857a5c0cd2aee8)
+- GetList() function could write one slot past the end [`3bbc9e0`](https://github.com/ImageMagick/ImageMagick6/commit/3bbc9e06e68a933fc39f254c931bd4e7c31882f5)
+- bitmap glyphs now render consistently, and color (BGRA) glyphs are skipped [`0a71a24`](https://github.com/ImageMagick/ImageMagick6/commit/0a71a24e6e7d785bb78e3bbfdbf69a0f32062d64)
+- IsValidPixelOffset() now rejects an extent larger than MAGICK_SSIZE_MAX [`edc9701`](https://github.com/ImageMagick/ImageMagick6/commit/edc9701cef8ca304824d9a384a71b044ee062580)
+- short and longs no longer overflow the buffer by 2-4 bytes [`c558ead`](https://github.com/ImageMagick/ImageMagick6/commit/c558ead9627dcb36665c9fdf59ed8a1821f4bc91)
+- if allocating memory failed, the code used a NULL pointer [`c21b7b5`](https://github.com/ImageMagick/ImageMagick6/commit/c21b7b569b06447ccf3ec8f15df9c0df6fd4af71)
+- avoid circular entities in xml-tree + inserting into the middle of a list lost the new element [`33d072e`](https://github.com/ImageMagick/ImageMagick6/commit/33d072e440c87d65fbbbcdea6c8f09660776c153)
+- possible buffer overwrite for Log colorspace + add lock when looking up a colorname [`f1f13a5`](https://github.com/ImageMagick/ImageMagick6/commit/f1f13a52d3064ac458f28caf85de6ae9252bfe39)
+- don't convert out-of-range number to integer + kaiser window no longer returns NaN [`c6bc576`](https://github.com/ImageMagick/ImageMagick6/commit/c6bc576533fe89fe22bde15267dfe6e7693ab5dc)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-x4xh-p2vh-mrg3 [`14c3b4c`](https://github.com/ImageMagick/ImageMagick6/commit/14c3b4cc708c00364d67d9e62247b9554cf5e6f3)
+- Switch to 7z [`e23dd9b`](https://github.com/ImageMagick/ImageMagick6/commit/e23dd9bf9fdab03a23d9681bc894b1bc216ff992)
+- Try a different variable instead. [`63d6c68`](https://github.com/ImageMagick/ImageMagick6/commit/63d6c680c69b0dab064edee55d0736543ee000a2)
+- The writer now escapes backslashes and the reader decodes escapes anywhere in a value [`64144b4`](https://github.com/ImageMagick/ImageMagick6/commit/64144b437fed670ea6ff1be3e80c91e4dcb69e05)
+- dpc_receive() now treats an expired socket receive timeout as a failure instead of retrying [`15db16e`](https://github.com/ImageMagick/ImageMagick6/commit/15db16ed2c6621b8cc76a5b52de73327dedf1980)
+- failed resample returns 'invalid' color + 'nan' entry no longer leaves the pointers out of step [`2c267bb`](https://github.com/ImageMagick/ImageMagick6/commit/2c267bba7e421e1ad29d2601231486407207fce7)
+- lasted documentation update [`ac270e0`](https://github.com/ImageMagick/ImageMagick6/commit/ac270e0907a32b1bbe1708753aca06a0faf089f0)
+- FormatSanitizedDelegateOption() no longer cuts off a long value [`23461fa`](https://github.com/ImageMagick/ImageMagick6/commit/23461fa95fd51bd3e3788c050fb11c8401d36339)
+- do() read past the end of memory + mod() gave wrong answers [`89c7534`](https://github.com/ImageMagick/ImageMagick6/commit/89c7534bbe9141fc12eea595459debb9b80f18a5)
+- IsPixelAtDepth() now returns MagickFalse for NaN [`9a964c3`](https://github.com/ImageMagick/ImageMagick6/commit/9a964c3a6c4770f167d0dd0b5e9e7f602090c6fb)
+- SetQuantumExtent() now overflow-checks every multiplication in the staging-buffer size [`5d39eec`](https://github.com/ImageMagick/ImageMagick6/commit/5d39eec4ceea1c0db3ddc4ab859028f5d32161e7)
+- Correct the value in our policy (https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-9m33-v4q4-4q69) [`19f2ede`](https://github.com/ImageMagick/ImageMagick6/commit/19f2ede8fdd36cf066a28138253ff8730a9d29fb)
+- Updated the Windows dependencies. [`e11e793`](https://github.com/ImageMagick/ImageMagick6/commit/e11e793380c7c5c7e74df68e63a1a86b34106d27)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-974f-3pp8-c4vr [`ededab4`](https://github.com/ImageMagick/ImageMagick6/commit/ededab4ebdee40d38a4d01da7ace17118544a49f)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-fx3c-vcf5-3fxf [`1e346fd`](https://github.com/ImageMagick/ImageMagick6/commit/1e346fd1b835a976bda62430fe853fa29e204009)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-94qf-gw9c-hgpg [`fd38ee4`](https://github.com/ImageMagick/ImageMagick6/commit/fd38ee48870e350cb8bef9a3de4168d562324b96)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-2cx6-mprq-r5j6 [`ce2a349`](https://github.com/ImageMagick/ImageMagick6/commit/ce2a3498d97289ef50403304f2ee3cd2bfd4d751)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-fcp7-h6cg-gm9g [`b21a4a4`](https://github.com/ImageMagick/ImageMagick6/commit/b21a4a49d6c9c00aa1c99faadac820fddd0acfbc)
+- add PCL to the coder list [`a0108ab`](https://github.com/ImageMagick/ImageMagick6/commit/a0108abcc9701df64afa0ba7f25e91d6e4220583)
+- an application cannot weaken the admin’s policy.xml at runtime [`41d8693`](https://github.com/ImageMagick/ImageMagick6/commit/41d8693fd6460e65098b2689c272fd77f2359219)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-7895-9fv7-766p [`9462232`](https://github.com/ImageMagick/ImageMagick6/commit/946223268ef6f04f09271e846538dffd0e2c1ae7)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-rrg6-6h8x-q83f [`a1212dc`](https://github.com/ImageMagick/ImageMagick6/commit/a1212dcda336c58af5462d151c3fed7c84c575cd)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-46x2-79cw-652w [`9afa430`](https://github.com/ImageMagick/ImageMagick6/commit/9afa4309b82f03d5b6b7b177cb0c66797c62a2fb)
+- https://github.com/ImageMagick/ImageMagick/security/advisories/GHSA-f3cg-97v8-wfg8 [`2e86699`](https://github.com/ImageMagick/ImageMagick6/commit/2e866998f19d05297a5288a9666f2c3f53aed6d9)
+- release [`2210cfe`](https://github.com/ImageMagick/ImageMagick6/commit/2210cfeabf7630967b62a5be8e49c07dbd465542)
+
 ## [6.9.13-62](https://github.com/ImageMagick/ImageMagick6/compare/6.9.13-61...6.9.13-62) - 2026-12-06
 
 ### Merged

@@ -6,6 +6,6 @@ defaults:
 
 magick:
   lib_version: "6.9.13"
-  version: "6.9.13-62"
-  release_date: "2026-12-06"
+  version: "6.9.13-63"
+  release_date: "2026-12-13"
 
